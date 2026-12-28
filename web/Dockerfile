@@ -45,6 +45,8 @@ RUN a2ensite emoncms
 # Clone in master Emoncms repo & modules - overwritten in development with local FS files
 RUN mkdir /var/www/emoncms
 RUN git clone -b '11.6.9' --single-branch https://github.com/emoncms/emoncms.git /var/www/emoncms
+# Drop the diagnostic page, not needed in the image
+RUN rm /var/www/emoncms/php-info.php
 RUN git clone https://github.com/emoncms/dashboard.git /var/www/emoncms/Modules/dashboard \
  && git -C /var/www/emoncms/Modules/dashboard checkout 77967e0adcbd82ef16d05f5ef29d54d02c2d9440
 RUN git clone https://github.com/emoncms/graph.git /var/www/emoncms/Modules/graph \
